@@ -2,6 +2,8 @@ local STI = require("sti")
 
 require("player")
 
+love.graphics.setDefaultFilter("nearest", "nearest")
+
 function love.load()
 	Map = STI("map/1.lua", { "box2d" })
 	World = love.physics.newWorld(0, 0)
