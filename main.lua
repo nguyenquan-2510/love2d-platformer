@@ -1,6 +1,8 @@
 local STI = require("sti")
 
 require("player")
+require("coin")
+require("gui")
 
 love.graphics.setDefaultFilter("nearest", "nearest")
 
@@ -13,12 +15,19 @@ function love.load()
 	-- Map.layers.solid.visible = false
 	background = love.graphics.newImage("assets/background.png")
 
+	GUI:load()
 	Player:load()
+	Coin.new(120, 100)
+	Coin.new(150, 130)
+	Coin.new(180, 160)
+	Coin.new(100, 120)
 end
 
 function love.update(dt)
 	World:update(dt)
 	Player:update(dt)
+	Coin.updateAll(dt)
+	GUI:update(dt)
 end
 
 function love.draw()
@@ -28,7 +37,9 @@ function love.draw()
 	love.graphics.scale(2, 2)
 
 	Player:draw()
+	Coin.drawAll()
 	love.graphics.pop()
+	GUI:draw()
 end
 
 function love.keypressed(key)
@@ -37,6 +48,7 @@ end
 
 function beginContact(a, b, collision)
 	Player:beginContact(a, b, collision)
+	Coin.beginContact(a, b, collision)
 end
 
 function endContact(a, b, collision)
