@@ -17,10 +17,10 @@ function love.load()
 
 	GUI:load()
 	Player:load()
-	Coin.new(120, 100)
-	Coin.new(150, 130)
-	Coin.new(180, 160)
-	Coin.new(100, 120)
+	Coin.new(200, 100)
+	Coin.new(300, 130)
+	Coin.new(400, 160)
+	Coin.new(500, 120)
 end
 
 function love.update(dt)
@@ -47,8 +47,10 @@ function love.keypressed(key)
 end
 
 function beginContact(a, b, collision)
+	if Coin.beginContact(a, b, collision) then
+		return
+	end
 	Player:beginContact(a, b, collision)
-	Coin.beginContact(a, b, collision)
 end
 
 function endContact(a, b, collision)
