@@ -1,4 +1,6 @@
-GUI = {}
+local Player = require("player")
+
+local GUI = {}
 
 function GUI:load()
 	self.coins = {}
@@ -6,15 +8,33 @@ function GUI:load()
 	self.coins.width = self.coins.img:getWidth()
 	self.coins.height = self.coins.img:getHeight()
 	self.coins.scale = 3
-	self.coins.x = 50
+	self.coins.x = love.graphics.getWidth() - 200
 	self.coins.y = 50
+
 	self.font = love.graphics.newFont("assets/bit.ttf", 36)
+
+	self.hearts = {}
+	self.hearts.img = love.graphics.newImage("assets/heart.png")
+	self.hearts.width = self.hearts.img:getWidth()
+	self.hearts.height = self.hearts.img:getHeight()
+	self.hearts.x = 0
+	self.hearts.y = 30
+	self.hearts.scale = 3
+	self.hearts.spacing = self.hearts.width * self.hearts.scale + 30
 end
 
 function GUI:update(dt) end
 
 function GUI:draw()
 	self:displayCoins()
+	self:displayHearts()
+end
+
+function GUI:displayHearts()
+	for i = 1, Player.health.current do
+		local x = self.hearts.x + self.hearts.spacing * i
+		love.graphics.draw(self.hearts.img, x, self.hearts.y, 0, self.hearts.scale, self.hearts.scale)
+	end
 end
 
 function GUI:displayCoins()
@@ -42,3 +62,4 @@ function GUI:displayCoins()
 		self.coins.y + self.coins.height / 2 * self.coins.scale - self.font:getHeight() / 2
 	)
 end
+return GUI

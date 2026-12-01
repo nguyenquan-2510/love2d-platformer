@@ -1,4 +1,4 @@
-Player = {}
+local Player = {}
 
 function Player:load()
 	self.x = 100
@@ -6,12 +6,17 @@ function Player:load()
 	self.width = 20
 	self.height = 60
 
+	self.startX = self.x
+	self.startY = self.y
+
 	self.xVel = 0
 	self.yVel = 0
 	self.maxSpeed = 200
 	self.acceleration = 4000
 	self.friction = 3500
 	self.gravity = 1500
+
+	self.alive = true
 
 	self.grounded = false
 
@@ -31,8 +36,41 @@ function Player:load()
 	self.physics.body:setFixedRotation(true)
 	self.physics.shape = love.physics.newRectangleShape(self.width, self.height)
 	self.physics.fixture = love.physics.newFixture(self.physics.body, self.physics.shape)
+	self.physics.body:setGravityScale(0)
 
 	self.coins = 0
+	self.health = { current = 3, max = 3 }
+
+	self.color = {
+		red = 1,
+		green = 1,
+		blue = 1,
+		speed = 3,
+	}
+end
+
+function Player:respawn()
+	if not self.alive then
+		self.physics.body:setPosition(self.startX, self.startY)
+		self.health.current = self.health.max
+		self.alive = true
+	end
+end
+
+function Player:takeDamage(amount)
+	self:tintRed()
+	if self.health.current - amount > 0 then
+		self.health.current = self.health.current - amount
+	else
+		self.health.current = 0
+		self:die()
+	end
+	print("Player health: " .. self.health.current)
+end
+
+function Player:die()
+	print("U died ok? Skill issue !")
+	self.alive = false
 end
 
 function Player:inscreaseCoin()
@@ -40,6 +78,8 @@ function Player:inscreaseCoin()
 end
 
 function Player:update(dt)
+	self:untint(dt)
+	self:respawn()
 	self:setState()
 	self:setDirection()
 	self:animate(dt)
@@ -206,12 +246,24 @@ function Player:jump(key)
 	end
 end
 
+function Player:tintRed()
+	self.color.blue = 0
+	self.color.green = 0
+end
+
+function Player:untint(dt)
+	self.color.red = math.min(self.color.red + self.color.speed * dt, 1)
+	self.color.green = math.min(self.color.green + self.color.speed * dt, 1)
+	self.color.blue = math.min(self.color.blue + self.color.speed * dt, 1)
+end
+
 function Player:draw()
 	local scaleX = 1
 	love.graphics.rectangle("fill", self.x - self.width / 2, self.y - self.height / 2, self.width, self.height)
 	if self.direction == "left" then
 		scaleX = -1
 	end
+	love.graphics.setColor(self.color.red, self.color.green, self.color.blue)
 	love.graphics.draw(
 		self.animation.draw,
 		self.x,
@@ -222,4 +274,7 @@ function Player:draw()
 		self.animation.width / 2,
 		self.animation.height / 2
 	)
+	love.graphics.setColor(1, 1, 1, 1)
 end
+
+return Player

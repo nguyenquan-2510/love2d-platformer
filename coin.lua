@@ -1,7 +1,9 @@
-Coin = {}
+local Player = require("player")
+
+local Coin = {}
 Coin.__index = Coin
 
-ActiveCoins = {}
+local ActiveCoins = {}
 
 function Coin.new(x, y)
 	local obj = setmetatable({}, Coin)
@@ -78,3 +80,4 @@ function Coin.drawAll()
 		coin:draw()
 	end
 end
+return Coin
