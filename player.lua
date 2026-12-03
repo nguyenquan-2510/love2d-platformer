@@ -51,7 +51,7 @@ end
 
 function Player:respawn()
 	if not self.alive then
-		self.physics.body:setPosition(self.startX, self.startY)
+		self:resetPosition()
 		self.health.current = self.health.max
 		self.alive = true
 	end
@@ -190,6 +190,10 @@ function Player:applyFriction(dt)
 		-- end
 		self.xVel = math.min(0, self.xVel + self.friction * dt)
 	end
+end
+
+function Player:resetPosition()
+	self.physics.body:setPosition(self.startX, self.startY)
 end
 
 function Player:beginContact(a, b, collision)

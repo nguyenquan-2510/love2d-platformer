@@ -1,4 +1,3 @@
-local STI = require("sti")
 love.graphics.setDefaultFilter("nearest", "nearest")
 
 local Player = require("player")
@@ -7,26 +6,17 @@ local Spike = require("spike")
 local GUI = require("gui")
 local Camera = require("camera")
 local Stone = require("stone")
+local Enemy = require("enemy")
+local Map = require("map")
 
 function love.load()
-	Map = STI("map/1.lua", { "box2d" })
-	World = love.physics.newWorld(0, 2000)
-	World:setCallbacks(beginContact, endContact)
-
-	Map:box2d_init(World)
-	-- Map.layers.solid.visible = false
 	background = love.graphics.newImage("assets/background.png")
 
-	MapWidth = Map.layers.ground.width * 16
+	Enemy.loadAssets()
+	Map:load()
+	Player:load()
 
 	GUI:load()
-	Player:load()
-	Coin.new(200, 100)
-	Coin.new(300, 130)
-	Coin.new(400, 160)
-	Coin.new(500, 120)
-	Stone.new(500, 50)
-	Spike.new(300, 200)
 end
 
 function love.update(dt)
@@ -35,13 +25,15 @@ function love.update(dt)
 	Coin.updateAll(dt)
 	Spike.updateAll(dt)
 	Stone.updateAll(dt)
+	Enemy.updateAll(dt)
 	GUI:update(dt)
 	Camera:setPosition(Player.x, 0)
+	Map:update(dt)
 end
 
 function love.draw()
 	love.graphics.draw(background)
-	Map:draw(-Camera.x, -Camera.y, Camera.scale, Camera.scale)
+	Map.level:draw(-Camera.x, -Camera.y, Camera.scale, Camera.scale)
 
 	Camera:apply()
 
@@ -49,6 +41,7 @@ function love.draw()
 	Coin.drawAll()
 	Spike.drawAll()
 	Stone.drawAll()
+	Enemy.drawAll()
 
 	Camera:clear()
 
@@ -66,6 +59,8 @@ function beginContact(a, b, collision)
 	if Spike.beginContact(a, b, collision) then
 		return
 	end
+
+	Enemy.beginContact(a, b, collision)
 
 	Player:beginContact(a, b, collision)
 end

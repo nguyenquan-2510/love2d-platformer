@@ -56,6 +56,13 @@ function Coin:remove()
 	end
 end
 
+function Coin.removeAll()
+	for i, v in ipairs(ActiveCoins) do
+		v.physics.body:destroy()
+	end
+	ActiveCoins = {}
+end
+
 function Coin:update(dt)
 	self:checkRemove()
 	self:spin(dt)

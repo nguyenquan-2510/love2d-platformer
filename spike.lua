@@ -23,6 +23,13 @@ function Spike.new(x, y)
 	table.insert(ActiveSpikes, obj)
 end
 
+function Spike.removeAll()
+	for i, v in ipairs(ActiveSpikes) do
+		v.physics.body:destroy()
+	end
+	ActiveSpikes = {}
+end
+
 function Spike.beginContact(a, b, collision)
 	for i, spike in ipairs(ActiveSpikes) do
 		if a == spike.physics.fixture or b == spike.physics.fixture then

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="40" height="23" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="19">
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="40" height="23" tilewidth="16" tileheight="16" infinite="0" nextlayerid="7" nextobjectid="47">
  <editorsettings>
-  <export target="../1." format="lua"/>
+  <export target="../1.lua" format="lua"/>
  </editorsettings>
  <tileset firstgid="1" name="map" tilewidth="16" tileheight="16" tilecount="56" columns="14">
   <image source="../../assets/tiles.png" width="224" height="64"/>
@@ -60,41 +60,40 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
- <objectgroup id="4" name="solid">
-  <object id="10" x="482" y="113.333" width="61.3333" height="28">
-   <properties>
-    <property name="collidable" type="bool" value="true"/>
-   </properties>
+ <objectgroup color="#ff0000" id="5" name="solid">
+  <properties>
+   <property name="collidable" type="bool" value="true"/>
+  </properties>
+  <object id="21" x="547.333" y="223.333" width="63.3333" height="30.6667"/>
+  <object id="24" x="417.333" y="238.667" width="63.3333" height="30.6667"/>
+  <object id="25" x="241.333" y="224" width="63.3333" height="30.6667"/>
+  <object id="26" x="2.66667" y="335.333" width="634.667" height="30.6667"/>
+  <object id="23" x="480" y="117.333" width="63.3333" height="30.6667"/>
+ </objectgroup>
+ <objectgroup color="#00ffff" id="6" name="entity">
+  <object id="30" name="Coin" type="coin" x="492" y="83.9997" width="20" height="20">
+   <ellipse/>
   </object>
-  <object id="11" x="5.68434e-14" y="342" width="637.333" height="26">
-   <properties>
-    <property name="collidable" type="bool" value="true"/>
-   </properties>
+  <object id="41" name="Coin" type="coin" x="356" y="133.333" width="20" height="20">
+   <ellipse/>
   </object>
-  <object id="13" x="354" y="165.333" width="27.3333" height="67.3333">
-   <properties>
-    <property name="collidable" type="bool" value="true"/>
-   </properties>
+  <object id="42" name="Coin" type="coin" x="268" y="196" width="20" height="20">
+   <ellipse/>
   </object>
-  <object id="14" x="244" y="230" width="56" height="24">
-   <properties>
-    <property name="collidable" type="bool" value="true"/>
-   </properties>
+  <object id="43" name="Coin" type="coin" x="210.667" y="226" width="20" height="20">
+   <ellipse/>
   </object>
-  <object id="15" x="207.333" y="260" width="33.3333" height="24">
-   <properties>
-    <property name="collidable" type="bool" value="true"/>
-   </properties>
+  <object id="44" name="Coin" type="coin" x="440" y="207.333" width="20" height="20">
+   <ellipse/>
   </object>
-  <object id="16" x="421.333" y="244.667" width="55.3333" height="24">
-   <properties>
-    <property name="collidable" type="bool" value="true"/>
-   </properties>
+  <object id="37" name="Stone" type="stone" x="124" y="268.667" width="34" height="34"/>
+  <object id="39" name="Spike" type="spike" x="208" y="300" width="34" height="34"/>
+  <object id="40" name="Spike" type="spike" x="349.333" y="298.667" width="34" height="34"/>
+  <object id="45" name="Enemy" type="enemy" x="562.667" y="306.667">
+   <point/>
   </object>
-  <object id="17" x="547.333" y="226.667" width="56.6667" height="26.6667">
-   <properties>
-    <property name="collidable" type="bool" value="true"/>
-   </properties>
+  <object id="46" name="Enemy" type="enemy" x="280" y="136.667">
+   <point/>
   </object>
  </objectgroup>
 </map>

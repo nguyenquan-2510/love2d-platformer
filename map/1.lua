@@ -9,8 +9,8 @@ return {
   height = 23,
   tilewidth = 16,
   tileheight = 16,
-  nextlayerid = 5,
-  nextobjectid = 19,
+  nextlayerid = 7,
+  nextobjectid = 47,
   properties = {},
   tilesets = {
     {
@@ -133,8 +133,91 @@ return {
     {
       type = "objectgroup",
       draworder = "topdown",
-      id = 4,
+      id = 5,
       name = "solid",
+      class = "",
+      visible = true,
+      opacity = 1,
+      offsetx = 0,
+      offsety = 0,
+      parallaxx = 1,
+      parallaxy = 1,
+      properties = {
+        ["collidable"] = true
+      },
+      objects = {
+        {
+          id = 21,
+          name = "",
+          type = "",
+          shape = "rectangle",
+          x = 547.333,
+          y = 223.333,
+          width = 63.3333,
+          height = 30.6667,
+          rotation = 0,
+          visible = true,
+          properties = {}
+        },
+        {
+          id = 24,
+          name = "",
+          type = "",
+          shape = "rectangle",
+          x = 417.333,
+          y = 238.667,
+          width = 63.3333,
+          height = 30.6667,
+          rotation = 0,
+          visible = true,
+          properties = {}
+        },
+        {
+          id = 25,
+          name = "",
+          type = "",
+          shape = "rectangle",
+          x = 241.333,
+          y = 224,
+          width = 63.3333,
+          height = 30.6667,
+          rotation = 0,
+          visible = true,
+          properties = {}
+        },
+        {
+          id = 26,
+          name = "",
+          type = "",
+          shape = "rectangle",
+          x = 2.66667,
+          y = 335.333,
+          width = 634.667,
+          height = 30.6667,
+          rotation = 0,
+          visible = true,
+          properties = {}
+        },
+        {
+          id = 23,
+          name = "",
+          type = "",
+          shape = "rectangle",
+          x = 480,
+          y = 117.333,
+          width = 63.3333,
+          height = 30.6667,
+          rotation = 0,
+          visible = true,
+          properties = {}
+        }
+      }
+    },
+    {
+      type = "objectgroup",
+      draworder = "topdown",
+      id = 6,
+      name = "entity",
       class = "",
       visible = true,
       opacity = 1,
@@ -145,109 +228,134 @@ return {
       properties = {},
       objects = {
         {
-          id = 10,
-          name = "",
-          type = "",
-          shape = "rectangle",
-          x = 482,
-          y = 113.333,
-          width = 61.3333,
-          height = 28,
+          id = 30,
+          name = "Coin",
+          type = "coin",
+          shape = "ellipse",
+          x = 492,
+          y = 83.9997,
+          width = 20,
+          height = 20,
           rotation = 0,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
         },
         {
-          id = 11,
-          name = "",
-          type = "",
-          shape = "rectangle",
-          x = 5.68434e-14,
-          y = 342,
-          width = 637.333,
-          height = 26,
+          id = 41,
+          name = "Coin",
+          type = "coin",
+          shape = "ellipse",
+          x = 356,
+          y = 133.333,
+          width = 20,
+          height = 20,
           rotation = 0,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
         },
         {
-          id = 13,
-          name = "",
-          type = "",
-          shape = "rectangle",
-          x = 354,
-          y = 165.333,
-          width = 27.3333,
-          height = 67.3333,
+          id = 42,
+          name = "Coin",
+          type = "coin",
+          shape = "ellipse",
+          x = 268,
+          y = 196,
+          width = 20,
+          height = 20,
           rotation = 0,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
         },
         {
-          id = 14,
-          name = "",
-          type = "",
-          shape = "rectangle",
-          x = 244,
-          y = 230,
-          width = 56,
-          height = 24,
+          id = 43,
+          name = "Coin",
+          type = "coin",
+          shape = "ellipse",
+          x = 210.667,
+          y = 226,
+          width = 20,
+          height = 20,
           rotation = 0,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
         },
         {
-          id = 15,
-          name = "",
-          type = "",
-          shape = "rectangle",
-          x = 207.333,
-          y = 260,
-          width = 33.3333,
-          height = 24,
+          id = 44,
+          name = "Coin",
+          type = "coin",
+          shape = "ellipse",
+          x = 440,
+          y = 207.333,
+          width = 20,
+          height = 20,
           rotation = 0,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
         },
         {
-          id = 16,
-          name = "",
-          type = "",
+          id = 37,
+          name = "Stone",
+          type = "stone",
           shape = "rectangle",
-          x = 421.333,
-          y = 244.667,
-          width = 55.3333,
-          height = 24,
+          x = 124,
+          y = 268.667,
+          width = 34,
+          height = 34,
           rotation = 0,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
         },
         {
-          id = 17,
-          name = "",
-          type = "",
+          id = 39,
+          name = "Spike",
+          type = "spike",
           shape = "rectangle",
-          x = 547.333,
-          y = 226.667,
-          width = 56.6667,
-          height = 26.6667,
+          x = 208,
+          y = 300,
+          width = 34,
+          height = 34,
           rotation = 0,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
+        },
+        {
+          id = 40,
+          name = "Spike",
+          type = "spike",
+          shape = "rectangle",
+          x = 349.333,
+          y = 298.667,
+          width = 34,
+          height = 34,
+          rotation = 0,
+          visible = true,
+          properties = {}
+        },
+        {
+          id = 45,
+          name = "Enemy",
+          type = "enemy",
+          shape = "point",
+          x = 562.667,
+          y = 306.667,
+          width = 0,
+          height = 0,
+          rotation = 0,
+          visible = true,
+          properties = {}
+        },
+        {
+          id = 46,
+          name = "Enemy",
+          type = "enemy",
+          shape = "point",
+          x = 280,
+          y = 136.667,
+          width = 0,
+          height = 0,
+          rotation = 0,
+          visible = true,
+          properties = {}
         }
       }
     }

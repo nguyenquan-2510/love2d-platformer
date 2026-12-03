@@ -25,6 +25,13 @@ function Stone:update(dt)
 	self:syncPhysics(dt)
 end
 
+function Stone.removeAll()
+	for i, v in ipairs(ActiveStones) do
+		v.physics.body:destroy()
+	end
+	ActiveStones = {}
+end
+
 function Stone:syncPhysics(dt)
 	self.x, self.y = self.physics.body:getPosition()
 	self.r = self.physics.body:getAngle()
